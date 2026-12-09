@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiauCafé ☕🐾</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= TELA 1: ENTRADA COM A FACHADA ================= -->
+  <section id="entrance-screen" class="screen active">
+    <div class="entrance-image-container">
+      <img src="fachada.png" alt="MiauCafé Fachada" class="cafe-bg-img" />
+      <button id="enter-btn" class="btn-enter-image">Entrar 🐾</button>
+    </div>
+  </section>
+
+  <!-- ================= TELA 2: CAFETERIA INTERNA (IDÊNTICA À REFERÊNCIA) ================= -->
+  <section id="cafe-screen" class="screen">
+    <div class="cafe-interior-wrapper" style="background-image: url('balcao.png');">
+      
+      <!-- Topo Superior (Fase e Moedas) -->
+      <header class="top-hud-bar">
+        <div class="hud-left">
+          <div class="hud-pill">🐾 Fase <span id="phase-display">1-1</span></div>
+          <div class="hud-pill coin-pill">🪙 <span id="coins-display">0</span></div>
+        </div>
+        <div class="hud-right">
+          <button id="recipes-btn" class="hud-btn">📖 Cardápio</button>
+          <button id="shop-btn" class="hud-btn pink-bg">🛍️ Lojinha</button>
+          <button id="music-btn" class="hud-pause-btn">🎵</button>
+          <button id="pause-btn" class="hud-pause-circle">⏸️</button>
+        </div>
+      </header>
+
+      <!-- Camada Interativa Flutuante (Alinhada perfeitamente com os locais da imagem) -->
+      <div class="game-interactive-container">
+        
+        <!-- 1. PAINEL DE INGREDIENTES (Lado Esquerdo) -->
+        <div class="panel-box ingredients-box">
+          <div class="panel-header">🐾 Ingredientes 🐾</div>
+          <div class="ingredients-grid" id="ingredients-grid">
+            <!-- Gerado via JavaScript -->
+          </div>
+        </div>
+
+        <!-- 2. CENTRO: TOALHINHA XADREZ ROSA + XÍCARA + BOTÃO PREPARAR -->
+        <div class="center-station-area">
+          <div class="pink-gingham-mat">
+            <div class="cup-slot-area" id="prep-cup-area">
+              <div class="cup-item-visual">☕</div>
+            </div>
+          </div>
+          <button id="prepare-btn" class="btn-prepare-pink">Preparar 🐾</button>
+        </div>
+
+        <!-- 3. PAINEL DE PEDIDO (Lado Direito) -->
+        <div class="panel-box order-box">
+          <div class="panel-header pink-title">🐾 Pedido 🐾</div>
+          <div class="order-card-inner" id="order-preview-card">
+            <div class="target-drink-emoji" id="target-drink-emoji">☕</div>
+            <div class="target-drink-name" id="target-drink-name">Café Expresso</div>
+          </div>
+          <div class="order-hint-footer" id="helper-hint-text">
+            Entregue o pedido para ganhar moedas!
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Patinha do gatinho (Aparece ao preparar/entregar, sem barista atrás)[cite: 1] -->
+      <div id="fp-cat-paw" class="fp-cat-paw">
+        <svg viewBox="0 0 110 180" class="paw-svg">
+          <path d="M26 180 L28 65 C28 32, 82 32, 82 65 L84 180 Z" fill="#FFF4E8" stroke="#6D4534" stroke-width="5"/>
+          <path d="M29 115 L44 115 M29 135 L42 135" stroke="#E5A983" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="55" cy="76" rx="16" ry="12" fill="#FF9EBB"/>
+          <circle cx="38" cy="54" r="7" fill="#FF9EBB"/>
+          <circle cx="55" cy="48" r="7.5" fill="#FF9EBB"/>
+          <circle cx="72" cy="54" r="7" fill="#FF9EBB"/>
+        </svg>
+        <div id="paw-carry-badge" class="paw-carry-badge"></div>
+      </div>
+
+    </div>
+    <div id="toast-stack"></div>
+  </section>
+
+  <!-- MODAL CARDÁPIO -->
+  <div id="recipes-modal" class="modal-backdrop hidden">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>📖 Cardápio de Bebidas & Doces</h2>
+        <button class="modal-close" data-modal="recipes-modal">✖</button>
+      </div>
+      <p class="modal-sub">Descubra as combinações deliciosas do MiauCafé!</p>
+      <div id="recipes-catalog-grid" class="recipes-catalog-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL LOJINHA -->
+  <div id="shop-modal" class="modal-backdrop hidden">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>🛍️ Lojinha de Melhorias</h2>
+        <button class="modal-close" data-modal="shop-modal">✖</button>
+      </div>
+      <p class="modal-sub">Use suas moedinhas para desbloquear novas delícias e decorações!</p>
+      <div id="shop-items-list" class="shop-items-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

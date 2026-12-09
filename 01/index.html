@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiauCafé ☕🐾</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= TELA 1: ENTRADA COM A IMAGEM OFICIAL ================= -->
+  <section id="entrance-screen" class="screen active">
+    <div class="entrance-image-container">
+      <img src="fachada.png" alt="MiauCafé Fachada" class="cafe-bg-img" />
+      <button id="enter-btn" class="btn-enter-image">Entrar 🐾</button>
+    </div>
+  </section>
+
+  <!-- ================= TELA 2: BALCÃO EM PRIMEIRA PESSOA (SEM GATINHO ATRÁS) ================= -->
+  <section id="cafe-screen" class="screen">
+    <!-- HUD Superior -->
+    <header class="top-hud">
+      <div class="hud-group">
+        <div class="hud-pill">🐾 Fase <span id="phase-display">1-1</span></div>
+        <div class="hud-pill coin-hud"><span class="coin-circle">$</span><span id="coins-display">25</span></div>
+      </div>
+      <div class="hud-group">
+        <button id="recipes-btn" class="hud-btn">📖 Cardápio</button>
+        <button id="shop-btn" class="hud-btn pink-pill">🛍️ Lojinha</button>
+        <button id="music-btn" class="hud-pause-btn">🎵</button>
+      </div>
+    </header>
+
+    <!-- Fundo do Salão (Apenas o Cliente Gatinho à direita esperando o pedido)[cite: 1] -->
+    <div class="salon-background">
+      <div class="unlockable-decor-bar">
+        <span id="decor-lights" class="decor-badge hidden">✨ Luzinhas Pisca-Pisca ✨</span>
+        <span id="decor-plants" class="decor-badge hidden">🌿 Vasinhos de Gatinho</span>
+        <span id="decor-frames" class="decor-badge hidden">🖼️ Quadros Miau</span>
+        <span id="helper-badge" class="decor-badge helper-pill hidden">🐈 Mimi ajudando (+4$/6s)</span>
+      </div>
+
+      <div class="salon-stage">
+        <div class="salon-left">
+          <div class="chalkboard-sign"><strong>Miau Café</strong><br>♡ 🐾</div>
+          <div class="cake-stand-wrap">
+            <div class="glass-cloche"><span>🍓</span><div class="cat-cake-mini">• ω •</div></div>
+            <div class="cloche-base"></div>
+          </div>
+        </div>
+
+        <div class="salon-center-props">
+          <div class="cat-plant-pot"><span>🌿</span><div class="pot-face">• ω •</div></div>
+        </div>
+
+        <!-- Cliente Gatinho (Único personagem no salão)[cite: 1] -->
+        <div class="customer-area" id="customer-area">
+          <div class="bubbles-row">
+            <div class="speech-box" id="customer-speech"><span id="speech-text">Um café, por favor!</span>💕</div>
+            <div class="thought-bubble" id="thought-bubble"></div>
+          </div>
+          <div class="customer-character">
+            <svg class="customer-svg" viewBox="0 0 180 150">
+              <path d="M32 70 L45 18 L78 48 Z" fill="#F6D5B8" stroke="#6D4534" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M42 62 L49 30 L70 48 Z" fill="#FFB5C5"/>
+              <path d="M148 70 L135 18 L102 48 Z" fill="#F6D5B8" stroke="#6D4534" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M138 62 L131 30 L110 48 Z" fill="#FFB5C5"/>
+              <ellipse cx="90" cy="88" rx="64" ry="52" fill="#F6D5B8" stroke="#6D4534" stroke-width="4.5"/>
+              <path d="M80 38 L80 50 M90 36 L90 52 M100 38 L100 50" stroke="#D9A37E" stroke-width="4" stroke-linecap="round"/>
+              <path d="M58 84 Q66 73 74 84" fill="none" stroke="#6D4534" stroke-width="4" stroke-linecap="round"/>
+              <path d="M106 84 Q114 73 122 84" fill="none" stroke="#6D4534" stroke-width="4" stroke-linecap="round"/>
+              <path d="M82 94 Q90 106 98 94 Z" fill="#FF8FA3" stroke="#6D4534" stroke-width="3"/>
+              <ellipse cx="52" cy="96" rx="9" ry="5" fill="#FF9EBB"/>
+              <ellipse cx="128" cy="96" rx="9" ry="5" fill="#FF9EBB"/>
+              <rect x="44" y="124" width="34" height="22" rx="11" fill="#F6D5B8" stroke="#6D4534" stroke-width="4"/>
+              <rect x="102" y="124" width="34" height="22" rx="11" fill="#F6D5B8" stroke="#6D4534" stroke-width="4"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= BANCADA DO JOGADOR (PRIMEIRA PESSOA COM PATINHA)[cite: 1] ================= -->
+    <div class="first-person-counter">
+      <!-- ESQUERDA: Ingredientes -->
+      <div class="station-card ingredients-card">
+        <div class="card-header">🐾 Ingredientes 🐾</div>
+        <div class="ingredients-grid" id="ingredients-grid"></div>
+      </div>
+
+      <!-- CENTRO: Utensílios + Toalhinha Xadrez -->
+      <div class="station-center">
+        <div class="tools-dock">
+          <button id="tool-blender-btn" class="appliance-btn">🌪️ Liquidificador</button>
+          <button id="tool-mixer-btn" class="appliance-btn">🫧 Mixer</button>
+          <button id="clear-station-btn" class="appliance-btn reset-tool">🗑️ Limpar</button>
+        </div>
+
+        <div class="pink-gingham-mat">
+          <div id="prep-workspace" class="prep-workspace">
+            <div class="idle-cup-placeholder">
+              <div class="cup-kawaii-base"><span class="cup-paw-mark">🐾</span></div>
+              <small>Escolha os ingredientes</small>
+            </div>
+          </div>
+        </div>
+
+        <button id="serve-order-btn" class="btn-main-prepare">Entregar Pedido 🐾</button>
+      </div>
+
+      <!-- DIREITA: Pedido Alvo -->
+      <div class="station-right">
+        <div class="station-card order-card">
+          <div class="card-header pink-header">🐾 Pedido 🐾</div>
+          <div class="order-target-box">
+            <div id="target-drink-art" class="target-drink-art"></div>
+            <div id="target-drink-name" class="target-drink-name">Café Expresso</div>
+            <div id="target-steps-list" class="target-steps-list">☕ Café</div>
+          </div>
+        </div>
+        <div class="reward-banner"><span class="gold-coin-icon">$</span><span id="helper-hint-text">Prepare a receita exata e entregue!</span></div>
+      </div>
+
+      <!-- PATINHA DO GATINHO DO SEU LADO DO BALCÃO[cite: 1] -->
+      <div id="fp-cat-paw" class="fp-cat-paw">
+        <svg viewBox="0 0 110 180" class="paw-svg">
+          <path d="M26 180 L28 65 C28 32, 82 32, 82 65 L84 180 Z" fill="#FFF4E8" stroke="#6D4534" stroke-width="5"/>
+          <path d="M29 115 L44 115 M29 135 L42 135" stroke="#E5A983" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="55" cy="76" rx="16" ry="12" fill="#FF9EBB"/>
+          <circle cx="38" cy="54" r="7" fill="#FF9EBB"/>
+          <circle cx="55" cy="48" r="7.5" fill="#FF9EBB"/>
+          <circle cx="72" cy="54" r="7" fill="#FF9EBB"/>
+        </svg>
+        <div id="paw-carry-badge" class="paw-carry-badge"></div>
+      </div>
+    </div>
+    <div id="toast-stack"></div>
+  </section>
+
+  <!-- MODAL CARDÁPIO -->
+  <div id="recipes-modal" class="modal-backdrop hidden">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>📖 Cardápio & Receitas</h2>
+        <button class="modal-close" data-modal="recipes-modal">✖</button>
+      </div>
+      <p class="modal-sub">Siga os passos e use o liquidificador ou mixer para os sucos e frappuccinos[cite: 2]!</p>
+      <div id="recipes-catalog-grid" class="recipes-catalog-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL LOJINHA -->
+  <div id="shop-modal" class="modal-backdrop hidden">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>🛍️ Lojinha de Conquistas</h2>
+        <button class="modal-close" data-modal="shop-modal">✖</button>
+      </div>
+      <p class="modal-sub">Desbloqueie sucos, frappuccinos[cite: 2], decorações e ajudantes!</p>
+      <div id="shop-items-list" class="shop-items-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

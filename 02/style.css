@@ -1,0 +1,235 @@
+:root {
+  --bg-cream: #FFF6EC;
+  --pink-pastel: #FFD6E0;
+  --pink-mid: #FF9EBB;
+  --pink-deep: #F27898;
+  --brown-line: #6D4534;
+  --brown-soft: #9C6B53;
+  --gold: #FFD166;
+  --white: #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fredoka', sans-serif; user-select: none; }
+body { background: var(--bg-cream); color: var(--brown-line); height: 100vh; overflow: hidden; }
+.screen { display: none; width: 100%; height: 100%; flex-direction: column; }
+.screen.active { display: flex; }
+.hidden { display: none !important; }
+
+/* Entrada */
+#entrance-screen { background: #FFF7EE; justify-content: center; align-items: center; position: relative; }
+.entrance-image-container { width: 100%; height: 100%; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; background: #FFF7EE; }
+.cafe-bg-img { width: 100%; height: 100%; object-fit: contain; background-color: #FFF7EE; position: absolute; inset: 0; }
+.btn-enter-image { position: absolute; bottom: 35px; background: linear-gradient(180deg, #FF9EBB 0%, #F27898 100%); color: var(--white); border: 4px solid var(--brown-line); border-radius: 34px; padding: 14px 54px; font-size: 1.6rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 0 var(--brown-line); z-index: 10; transition: transform 0.1s; }
+.btn-enter-image:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--brown-line); }
+
+/* ================= CAFETERIA INTERNA (BASEADA NA SUA IMAGEM DE REFERÊNCIA) ================= */
+.cafe-interior-wrapper {
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Topo HUD */
+.top-hud-bar {
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 30;
+}
+.hud-left, .hud-right { display: flex; gap: 12px; align-items: center; }
+
+.hud-pill {
+  background: #FFF3E4;
+  border: 3px solid var(--brown-line);
+  border-radius: 24px;
+  padding: 6px 18px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 0 rgba(109,69,52,0.15);
+}
+.coin-pill { background: #FFF3C4; }
+
+.hud-btn {
+  background: var(--white);
+  border: 3px solid var(--brown-line);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--brown-line);
+}
+.pink-bg { background: var(--pink-pastel); }
+.hud-pause-circle {
+  background: var(--pink-mid);
+  border: 3px solid var(--brown-line);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--brown-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Camada Interativa Flutuante (Posicionada exatamente sobre os locais da imagem) */
+.game-interactive-container {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  width: 100%;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 40;
+}
+
+/* Painéis Estilo Kawaii Idênticos à Imagem */
+.panel-box {
+  background: #FFF6EC;
+  border: 4px solid var(--brown-line);
+  border-radius: 24px;
+  padding: 12px;
+  box-shadow: 0 6px 0 rgba(109,69,52,0.25);
+  width: 290px;
+}
+.panel-header {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: var(--brown-line);
+}
+.pink-title { color: var(--pink-deep); }
+
+/* Grid de Ingredientes */
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.ing-card-item {
+  background: var(--white);
+  border: 3px solid var(--brown-line);
+  border-radius: 16px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.15s;
+}
+.ing-card-item:hover { background: var(--pink-pastel); }
+.ing-card-item:active { transform: scale(0.94); }
+.ing-card-item .i-icn { font-size: 1.8rem; }
+.ing-card-item .i-lbl { font-size: 0.8rem; font-weight: 700; }
+
+/* Centro: Toalhinha Xadrez e Botão Preparar */
+.center-station-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+.pink-gingham-mat {
+  width: 190px;
+  height: 105px;
+  border: 4px solid var(--brown-line);
+  border-radius: 20px;
+  background-color: #FFD6E0;
+  background-image: linear-gradient(90deg, rgba(255,255,255,0.6) 50%, transparent 50%), linear-gradient(rgba(255,255,255,0.6) 50%, transparent 50%);
+  background-size: 24px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 5px 0 rgba(109,69,52,0.2);
+}
+.cup-item-visual { font-size: 3rem; }
+
+.btn-prepare-pink {
+  background: linear-gradient(180deg, #FFB5C5 0%, #F47C98 100%);
+  color: var(--white);
+  border: 4px solid var(--brown-line);
+  border-radius: 34px;
+  padding: 12px 60px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--brown-line);
+  transition: transform 0.1s;
+}
+.btn-prepare-pink:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--brown-line);
+}
+
+/* Painel de Pedido */
+.order-box {
+  background: #FFE5EC;
+  border-color: #D86B87;
+  text-align: center;
+}
+.order-card-inner {
+  background: var(--white);
+  border: 3px solid #D86B87;
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.target-drink-emoji { font-size: 2.3rem; }
+.target-drink-name { font-weight: 700; font-size: 0.95rem; margin-top: 4px; }
+.order-hint-footer {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brown-soft);
+  margin-top: 8px;
+  background: #FFF6EC;
+  padding: 4px 8px;
+  border-radius: 12px;
+  border: 2px solid var(--brown-line);
+}
+
+/* Patinha do gatinho[cite: 1] */
+.fp-cat-paw {
+  position: absolute;
+  bottom: -195px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 170px;
+  pointer-events: none;
+  z-index: 100;
+  transition: bottom 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.32s ease;
+}
+.fp-cat-paw.paw-action { bottom: 85px; }
+.paw-svg { width: 100%; height: 100%; }
+.paw-carry-badge { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); font-size: 1.9rem; }
+
+/* Modais e Toast */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(109, 69, 52, 0.55); display: flex; justify-content: center; align-items: center; z-index: 150; }
+.modal-window { background: var(--bg-cream); border: 5px solid var(--brown-line); border-radius: 26px; width: 92%; max-width: 620px; max-height: 84vh; overflow-y: auto; padding: 18px; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; }
+.modal-close { background: var(--pink-mid); border: 3px solid var(--brown-line); border-radius: 50%; width: 34px; height: 34px; font-weight: 700; cursor: pointer; }
+.modal-sub { font-size: 0.88rem; color: var(--brown-soft); margin: 6px 0 14px; }
+.recipes-catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.catalog-item-card { background: var(--white); border: 3px solid var(--brown-line); border-radius: 18px; padding: 10px; text-align: center; }
+.catalog-item-card .d-emoji { font-size: 2.5rem; }
+.shop-items-list { display: flex; flex-direction: column; gap: 10px; }
+.shop-upgrade-row { background: var(--white); border: 3px solid var(--brown-line); border-radius: 18px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
+.btn-buy-upgrade { background: var(--gold); border: 3px solid var(--brown-line); border-radius: 14px; padding: 7px 14px; font-weight: 700; cursor: pointer; }
+.btn-buy-upgrade:disabled { background: #E5E5E5; opacity: 0.6; cursor: not-allowed; }
+
+#toast-stack { position: fixed; top: 62px; left: 50%; transform: translateX(-50%); z-index: 250; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.toast-bubble { background: var(--white); border: 3px solid var(--brown-line); border-radius: 18px; padding: 6px 18px; font-weight: 700; box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
